@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1"> 
+<meta name="HandheldFriendly" content="true">  
+<meta name="MobileOptimized" content="width">
+
+<title>DG Checker PRO</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family:system-ui;
+background:
+radial-gradient(circle at top left,#1f2937,#0d1117 40%);
+color:#e6edf3;
+padding:20px;
+max-width:1100px;
+margin:auto;
+min-height:100vh;
+transition:0.3s;
+}
+
+body.light{
+background:#f3f4f6;
+color:#111827;
+}
+
+body.light input{
+background:white;
+color:black;
+}
+
+body.light .usa-box{
+background:white;
+}
+
+h2{
+font-size:34px;
+margin-bottom:20px;
+}
+
+/* ====================================== */
+/* INPUTS */
+/* ====================================== */
+
+.input-group{
+position:relative;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:16px;
+border-radius:12px;
+border:2px solid #30363d;
+background:#161b22;
+color:white;
+font-size:16px;
+outline:none;
+transition:0.2s;
+}
+
+input.valid{
+border-color:#238636;
+background:rgba(35,134,54,0.15);
+box-shadow:0 0 12px rgba(35,134,54,0.4);
+}
+
+input.invalid{
+border-color:#da3633;
+background:rgba(218,54,51,0.12);
+box-shadow:0 0 12px rgba(218,54,51,0.3);
+}
+
+.suggestions{
+position:absolute;
+width:100%;
+background:#161b22;
+border:1px solid #30363d;
+border-radius:10px;
+margin-top:5px;
+z-index:999;
+overflow:hidden;
+display:none;
+max-height:250px;
+overflow-y:auto;
+}
+
+.suggestion{
+padding:12px;
+cursor:pointer;
+transition:0.2s;
+border-bottom:1px solid #30363d;
+}
+
+.suggestion:hover{
+background:#21262d;
+}
+
+/* ====================================== */
+/* BUTTONS */
+/* ====================================== */
+
+button{
+width:100%;
+padding:15px;
+margin-top:12px;
+border:none;
+border-radius:12px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+
+.btn-check{
+background:#1f6feb;
+color:white;
+}
+
+.btn-check:hover{
+background:#388bfd;
+}
+
+.btn-clear{
+background:#30363d;
+color:white;
+}
+
+.btn-clear:hover{
+background:#484f58;
+}
+
+/* ====================================== */
+/* RESULT */
+/* ====================================== */
+
+.result{
+margin-top:25px;
+padding:20px;
+border-radius:14px;
+display:none;
+line-height:1.7;
+font-weight:bold;
+backdrop-filter:blur(12px);
+animation:fade .35s ease;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(15px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+.ok{
+background:#0f2d18;
+border:1px solid #238636;
+color:#3fb950;
+}
+
+.no{
+background:#3d0f13;
+border:1px solid #da3633;
+color:#ff7b72;
+}
+
+.warn{
+background:#78350f;
+border:1px solid #d29922;
+color:#ffcc66;
+}
+
+.note{
+margin-top:12px;
+font-size:14px;
+font-weight:normal;
+}
+
+/* ====================================== */
+/* BADGES */
+/* ====================================== */
+
+.badge{
+display:inline-block;
+padding:6px 12px;
+border-radius:30px;
+background:#21262d;
+margin:5px;
+font-size:14px;
+}
+
+/* ====================================== */
+/* SIDE NOTE */
+/* ====================================== */
+
+.side-note{
+position: relative;
+top: auto; left: auto; right: auto;
+margin: auto;
+width: auto;
+background:#3d0f13;
+border:1px solid #da3633;
+padding:16px;
+border-radius:12px;
+line-height:1.6;
+}
+
+.side-note h3{
+margin-top:0;
+}
+
+/* ====================================== */
+/* BOXES */
+/* ====================================== */
+
+.usa-box{
+margin-top:40px;
+background:#161b22;
+border:2px solid #1f6feb;
+padding:25px;
+border-radius:14px;
+line-height:1.7;
+}
+
+.usa-box h2{
+color:#58a6ff;
+}
+
+.footer{
+margin-top:30px;
+opacity:0.6;
+font-size:12px;
+text-align:center;
+}
+
+/* ====================================== */
+/* MOBILE */
+/* ====================================== */
+
+@media(max-width:1100px){
+
+.side-note{
+position:relative;
+width:100%;
+right:auto;
+top:auto;
+margin-bottom:20px;
+}
+
+}
+.alerta-partida{
+
+background:#7f1d1d;
+color:#fecaca;
+
+padding:14px;
+
+border-radius:12px;
+
+font-weight:bold;
+
+text-align:center;
+
+margin-top:15px;
+
+border:2px solid #ef4444;
+
+animation:pulse 1.5s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{transform:scale(1);}
+50%{transform:scale(1.02);}
+100%{transform:scale(1);}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ====================================== -->
+<!-- SIDE NOTE -->
+<!-- ====================================== -->
+
+<div class="side-note">
+
+<h3>⚠️ NOTA OPERACIONAL</h3>
+
+<p>
+Las mercancías PCT NO pueden mezclarse con:
+</p>
+
+<ul>
+<li>🍔 EAT</li>
+<li>⚰️ HUM</li>
+<li>🥩 PER</li>
+<li>❄️🐟PES</li>
+</ul>
+
+<div class="alerta-partida">
+🚨 REVISAR NÚMERO DE PARTIDA.
+</div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- TITLE -->
+<!-- ====================================== -->
+
+<h2>✈️ DG Checker PRO</h2>
+
+<!-- ====================================== -->
+<!-- INPUTS -->
+<!-- ====================================== -->
+
+<div class="input-group">
+<input id="i1" placeholder="Buscar mercancía DG...">
+<div id="s1" class="suggestions"></div>
+</div>
+
+<div class="input-group">
+<input id="i2" placeholder="Buscar mercancía DG...">
+<div id="s2" class="suggestions"></div>
+</div>
+
+<!-- ====================================== -->
+<!-- BUTTONS -->
+<!-- ====================================== -->
+
+<button class="btn-check" onclick="check()">
+✅ COMPROBAR
+</button>
+
+<button class="btn-clear" onclick="clearAll()">
+🧹 LIMPIAR
+</button>
+
+<!--<button onclick="toggleTheme()" class="btn-clear">
+🌙 / ☀️ MODO
+</button>-->
+
+<button onclick="window.print()" class="btn-clear">
+🖨️ EXPORTAR PDF
+</button>
+
+<!-- ====================================== -->
+<!-- RESULT -->
+<!-- ====================================== -->
+
+<div id="res" class="result"></div>
+
+<!-- ====================================== -->
+<!-- COUNTER -->
+<!-- ====================================== -->
+
+<div id="counter" class="footer">
+Consultas realizadas: 0
+</div>
+
+<!-- ====================================== -->
+<!-- HISTORY -->
+<!-- ====================================== -->
+
+<div id="historyBox" class="usa-box">
+
+<h3>🕘 Últimas consultas</h3>
+
+<div id="history"></div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- FAVORITES -->
+<!-- ====================================== -->
+
+<div class="usa-box">
+
+<h3>⭐ Favoritos DG</h3>
+
+<div id="favBox"></div>
+
+</div>
+
+<script>
+
+/* ====================================== */
+/* AUDIO */
+/* ====================================== */
+
+const audioOk = new Audio("https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg");
+const audioNo = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
+const audioWarn = new Audio("https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg");
+
+/* ====================================== */
+/* DATA */
+/* ====================================== */
+
+const dg = {
+
+RXB:{d:"💥 Explosivo 1.4B",c:"Clase 1"},
+RXC:{d:"💥 Explosivo 1.4C",c:"Clase 1"},
+RXD:{d:"💥 Explosivo 1.4D",c:"Clase 1"},
+RXE:{d:"💥 Explosivo 1.4E",c:"Clase 1"},
+RXG:{d:"💥 Explosivo 1.4G",c:"Clase 1"},
+RXS:{d:"💥 Explosivo 1.4S",c:"Clase 1"},
+
+RFG:{d:"🔥 Gas inflamable",c:"Clase 2.2"},
+RNG:{d:"🟢 Gas no inflamable",c:"Clase 2.1"},
+RPG:{d:"☠️ Gas tóxico",c:"Clase 2.3"},
+RCL:{d:"🧊 Líquido criogénico",c:"Clase 2"},
+
+RFL:{d:"🔥 Líquido inflamable",c:"Clase 3"},
+
+RFS:{d:"🔥 Sólido inflamable",c:"Clase 4.1"},
+RSC:{d:"🔥 Espontáneo",c:"Clase 4.2"},
+RFW:{d:"💧 Peligroso con agua",c:"Clase 4.3"},
+
+ROX:{d:"🧪 Oxidante",c:"Clase 5.1"},
+ROP:{d:"🧪 Peróxido orgánico",c:"Clase 5.2"},
+
+RPB:{d:"☠️ Tóxico",c:"Clase 6.1"},
+RIS:{d:"🦠 Infeccioso",c:"Clase 6.2"},
+
+RRY:{d:"☢️ Radiactivo",c:"Clase 7"},
+
+RCM:{d:"🧯 Corrosivo",c:"Clase 8"},
+
+ICE:{d:"🧊 Hielo seco",c:"Clase 9"},
+RBM:{d:"📦 Miscellaneous DG",c:"Clase 9"},
+RBI:{d:"🔋 Baterías de litio",c:"Clase 9"},
+
+FIL:{d:"🎞️ Película fotográfica",c:"Especial"},
+HUM:{d:"⚰️ Restos humanos",c:"Especial"},
+EAT:{d:"🍔 Alimentos",c:"Especial"},
+HEG:{d:"🥚 Huevos",c:"Especial"},
+AVI:{d:"🐾 Animales vivos",c:"Especial"},
+WET:{d:"💧 Mercancía húmeda",c:"Especial"},
+
+PCT:{d:"🌡️ Temperatura controlada",c:"Especial"},
+PER:{d:"🥩 Productos farmacéuticos",c:"Especial"},
+PES:{d:"❄️🐟 Pescado",c:"Especial"},
+
+A330LDMCR:{d:"✈️ Restricción A330 Lower Deck",c:"Operacional"}
+
+};
+
+/* ====================================== */
+/* NOTES */
+/* ====================================== */
+
+const notas = {
+
+1:"🚫 Segregación obligatoria.",
+2:"🌬️ Separación ventilación.",
+3:"📏 Distancias mínimas IATA.",
+4:"🍔 Prohibido con alimentos/animales.",
+5:"⚠️ Evitar proximidad.",
+6:"☢️ Mantener alejados.",
+7:"⛔ Nunca juntos.",
+8:"✈️ Restricción aeronave."
+
+};
+
+/* ====================================== */
+/* MATRIX */
+/* ====================================== */
+
+let inc = {
+
+RXB:{
+RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
+ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXC:1,RXD:1,RXE:1,RXG:1
+},
+
+RXC:{
+RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
+ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXD:1,RXE:1,RXG:1
+},
+
+RXD:{
+RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
+ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXC:1,RXE:1,RXG:1
+},
+
+RXE:{
+RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
+ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXC:1,RXD:1,RXG:1
+},
+
+RXG:{
+RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
+ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXC:1,RXD:1,RXE:1
+},
+
+RXS:{
+HEG:6,
+AVI:6,
+},
+
+RFG:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+RBM:1,
+RBI:1,
+HEG:6,
+AVI:6,
+A330LDMCR:8
+},
+
+RNG:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+RBM:1,
+RBI:1,
+HEG:6,
+AVI:6,
+A330LDMCR:8
+},
+
+RPG:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+RBM:1,
+RBI:1,
+HEG:6,
+AVI:6,
+A330LDMCR:8
+},
+
+RCL:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+HEG:2,
+AVI:2,
+},
+
+RFL:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+ROX:1,
+HEG:6,
+AVI:6,
+RBM:1,
+RBI:1,
+},
+
+RFS:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+ROX:1,
+RBM:1,
+RBI:1,
+},
+
+RSC:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+ROX:1,
+HEG:6,
+AVI:6
+},
+
+RFW:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+RCM:1,
+HEG:6,
+AVI:6,
+WET:1,
+},
+
+ROX:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+RFL:1,
+RSC:1,
+ICE:1,
+HEG:6,
+AVI:6
+},
+
+ROP:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+HEG:4,
+AVI:4,
+},
+
+RPB:{
+EAT:4,
+HEG:4,
+AVI:4,
+A330LDMCR:8
+},
+
+RIS:{
+EAT:4,
+HEG:4,
+AVI:4,
+A330LDMCR:8
+},
+
+RRY:{
+FIL:3,
+HEG:2,
+AVI:2,
+A330LDMCR:8,
+},
+
+RCM:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+RFW:1,
+HEG:6,
+AVI:6,
+},
+
+ICE:{
+HEG:2,
+AVI:2
+},
+
+RBM:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+RPB:3,
+RNG:1,
+RFG:1,
+RPG:1,
+RFL:1,
+RFS:1,
+ROX:1,
+},
+
+RBI:{
+RXB:1,
+RXC:1,
+RXD:1,
+RXE:1,
+RXG:1,
+RPB:3,
+RNG:1,
+RFG:1,
+RPG:1,
+RFL:1,
+RFS:1,
+ROX:1,
+},
+
+FIL:{
+RRY:3,
+},
+
+HUM:{
+AVI:7,
+EAT:7,
+HEG:7
+},
+
+EAT:{
+RPB:4,
+RIS:4,
+HUM:7,
+AVI:6,
+},
+
+HEG:{
+RXB:6,RXC:6,RXD:6,RXE:6,RXG:6,RXS:6,
+RFG:6,RNG:2,RPG:2,RCL:2,RFL:6,
+RSC:6,RFW:6,ROX:6,ROP:6,RPB:4,RIS:4,
+RRY:3,ICE:2,RCM:6,HUM:7
+},
+
+AVI:{
+RXB:6,RXC:6,RXD:6,RXE:6,RXG:6,RXS:6,
+RFG:6,RNG:6,RPG:6,RCL:2,RFL:6,
+RSC:6,RFW:6,ROX:6,ROP:6,RPB:4,RIS:4,
+RRY:3,ICE:2,HUM:7,EAT:6,AVI:5,RCM:6
+},
+
+WET:{
+ROX:1,
+},
+
+PCT:{
+EAT:7,
+HUM:7,
+PEF:7,
+PES:7
+},
+
+PEF:{
+PCT:7
+},
+
+PES:{
+PCT:7
+},
+
+A330LDMCR:{
+RFG:8,
+RNG:8,
+RPG:8,
+RPB:8,
+RIS:8,
+RRY:8
+},
+
+};
+
+/* ====================================== */
+/* SAFE SYMMETRIC */
+/* ====================================== */
+
+function makeSymmetric(t){
+
+const r = JSON.parse(JSON.stringify(t));
+
+for(let a in t){
+
+for(let b in t[a]){
+
+if(!r[b]) r[b]={};
+
+if(
+r[b][a] !== undefined &&
+r[b][a] !== t[a][b]
+){
+
+r[b][a]=Math.max(r[b][a],t[a][b]);
+
+}else{
+
+r[b][a]=t[a][b];
+
+}
+
+}
+
+}
+
+return r;
+
+}
+
+inc = makeSymmetric(inc);
+
+/* ====================================== */
+/* FIND */
+/* ====================================== */
+
+function find(v){
+
+if(!v) return null;
+
+v=v.toLowerCase();
+
+for(let k in dg){
+
+if(k.toLowerCase()===v) return k;
+
+if(dg[k].d.toLowerCase().includes(v)) return k;
+
+}
+
+return null;
+
+}
+
+/* ====================================== */
+/* VALIDATION */
+/* ====================================== */
+
+function validateInput(input){
+
+let v=find(input.value);
+
+input.classList.remove("valid");
+input.classList.remove("invalid");
+
+if(input.value==="") return;
+
+if(v){
+input.classList.add("valid");
+}
+else{
+input.classList.add("invalid");
+}
+
+}
+
+/* ====================================== */
+/* SUGGESTIONS */
+/* ====================================== */
+
+function setupSuggestions(inputId,sugId){
+
+const input=document.getElementById(inputId);
+const sug=document.getElementById(sugId);
+
+input.addEventListener("input",()=>{
+
+validateInput(input);
+
+let val=input.value.toLowerCase();
+
+sug.innerHTML="";
+
+if(val.length<1){
+
+sug.style.display="none";
+return;
+
+}
+
+let found=0;
+
+for(let k in dg){
+
+let text=dg[k].d.toLowerCase();
+
+if(text.includes(val)||k.toLowerCase().includes(val)){
+
+found++;
+
+let div=document.createElement("div");
+
+div.className="suggestion";
+
+div.innerHTML=`
+<b>${k}</b> — ${dg[k].d}
+<br>
+<small>${dg[k].c}</small>
+`;
+
+div.onclick=()=>{
+
+input.value=k;
+validateInput(input);
+sug.style.display="none";
+
+};
+
+sug.appendChild(div);
+
+}
+
+}
+
+sug.style.display=found?"block":"none";
+
+});
+
+}
+
+/* ====================================== */
+/* HISTORY */
+/* ====================================== */
+
+let historyList=[];
+
+function addHistory(a,b,res){
+
+historyList.unshift({a,b,res});
+
+if(historyList.length>8){
+historyList.pop();
+}
+
+renderHistory();
+
+}
+
+function renderHistory(){
+
+let h=document.getElementById("history");
+
+h.innerHTML="";
+
+historyList.forEach(x=>{
+
+h.innerHTML+=`
+<div class="badge">
+${x.res} ${x.a} + ${x.b}
+</div>
+`;
+
+});
+
+}
+
+/* ====================================== */
+/* COUNTER */
+/* ====================================== */
+
+let checks=0;
+
+/* ====================================== */
+/* CHECK */
+/* ====================================== */
+
+function check(){
+
+let a=find(i1.value);
+let b=find(i2.value);
+
+let r=document.getElementById("res");
+
+if(!a||!b){
+
+audioWarn.play();
+
+r.style.display="block";
+r.className="result warn";
+r.innerHTML="⚠️ Entrada no válida";
+
+return;
+
+}
+
+checks++;
+
+document.getElementById("counter").innerHTML=
+`Consultas realizadas: ${checks}`;
+
+let n=inc[a]?.[b];
+
+if(n!==undefined){
+
+audioNo.play();
+
+addHistory(a,b,"❌");
+
+r.className="result no";
+
+r.innerHTML=`
+
+❌ INCOMPATIBLE
+
+<br><br>
+
+<span class="badge">${a}</span>
+<span class="badge">${dg[a].c}</span>
+
+<br>
+
+${dg[a].d}
+
+<hr>
+
+<span class="badge">${b}</span>
+<span class="badge">${dg[b].c}</span>
+
+<br>
+
+${dg[b].d}
+
+<div class="note">
+
+<b>NOTA ${n}</b><br>
+
+${notas[n]}
+
+</div>
+
+`;
+
+}
+else{
+
+audioOk.play();
+
+addHistory(a,b,"✅");
+
+r.className="result ok";
+
+r.innerHTML=`
+
+✅ COMPATIBLE
+
+<br><br>
+
+<span class="badge">${a}</span>
+<span class="badge">${dg[a].c}</span>
+
+<br>
+
+${dg[a].d}
+
+<hr>
+
+<span class="badge">${b}</span>
+<span class="badge">${dg[b].c}</span>
+
+<br>
+
+${dg[b].d}
+
+`;
+
+}
+
+r.style.display="block";
+
+}
+
+/* ====================================== */
+/* CLEAR */
+/* ====================================== */
+
+function clearAll(){
+
+i1.value="";
+i2.value="";
+
+i1.className="";
+i2.className="";
+
+document.getElementById("res").style.display="none";
+
+}
+
+/* ====================================== */
+/* THEME */
+/* ====================================== */
+
+function toggleTheme(){
+document.body.classList.toggle("light");
+}
+
+/* ====================================== */
+/* FAVORITES */
+/* ====================================== */
+
+const favorites=["RFL","ROX","RRY","RPB","RNG","HEG"];
+
+favorites.forEach(f=>{
+
+document.getElementById("favBox").innerHTML+=`
+<div class="badge">
+${f} — ${dg[f].d}
+</div>
+`;
+
+});
+
+/* ====================================== */
+/* INIT */
+/* ====================================== */
+
+setupSuggestions("i1","s1");
+setupSuggestions("i2","s2");
+
+/* ====================================== */
+/* ENTER */
+/* ====================================== */
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Enter"){
+check();
+}
+
+});
+
+</script>
+
+<!-- ====================================== -->
+<!-- USA BOX -->
+<!-- ====================================== -->
+
+<div class="usa-box">
+
+<h2>
+TRANSPORTE DE MERCANCÍAS PELIGROSAS A EE. UU.
+</h2>
+
+<p><b>SAFETY — La seguridad empieza en ti</b></p>
+
+<p>
+De acuerdo a la Variación del Estado USG-13 sólo se pueden transportar hacia, desde o dentro de los Estados Unidos las siguientes cantidades de mercancías peligrosas en aviones de pasajeros:
+Excepto para las sustancias de la Clase 9, UN0012, UN0014, UN0055, UN3528, UN3529, mercancías peligrosas en cantidades limitadas o en cantidades exceptuadas y las baterías de avión transportadas como piezas de recambio, sólo se pueden transportar las siguientes cantidades en bodega delantera
+y trasera:
+25 kg por bodega más 75 kg adicionales de material de la División 2.2.
+Con el objeto de evitar incidencias, se debe prestar especial atención en la preparación de los vuelos destino EE. UU. informando en los premanifiestos de cómo se deben preparar físicamente las mercancías en caso de que deban ir en ULDs separados e informar en los télex de pesos de los ULDs que no pueden ir en la misma bodega en caso de que se transporten entre 25 y 50 kg en el mismo vuelo. ( Además, por normativa de Iberia, cuando vaya instalado el Crew rest no pueden ir en la misma bodega que el Crew rest mercancías de la división
+2.3 y las clases 6 y 7).
+</p>
+
+<p>
+⚠️ Con Crew Rest:
+NO transportar División 2.3
+ni Clases 6 y 7 en misma bodega.
+</p>
+
+</div>
+
+</body>
+</html>
