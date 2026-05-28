@@ -1,1156 +1,656 @@
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es" prefix="og: https://ogp.me/ns#">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="HandheldFriendly" content="true">
+  <meta name="MobileOptimized" content="width">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="viewport" content="width=device-width, initial-scale=1"> 
-<meta name="HandheldFriendly" content="true">  
-<meta name="MobileOptimized" content="width">
+  <title>DG Checker PRO — Comprobador de Mercancías Peligrosas IATA</title>
+  <meta name="description" content="Herramienta profesional para comprobar la compatibilidad de mercancías peligrosas (DG) según normativa IATA. Verifica incompatibilidades, segregaciones y restricciones operacionales al instante.">
+  <meta name="keywords" content="mercancías peligrosas, IATA DG, dangerous goods, compatibilidad DG, segregación IATA, checker DG, clase 1, clase 9, baterías litio, explosivos, corrosivos, tóxicos, transporte aéreo">
+  <meta name="author" content="DG Checker PRO">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#1f6feb">
 
-<title>DG Checker PRO</title>
+  <!-- CANONICAL — pon tu URL real -->
+  <!-- <link rel="canonical" href="https://TU-DOMINIO.com/dg-checker"> -->
 
-<style>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DG Checker PRO — Comprobador de Mercancías Peligrosas IATA">
+  <meta property="og:description" content="Comprueba al instante si dos o tres mercancías peligrosas son compatibles según normativa IATA. Gratis y sin registro.">
+  <meta property="og:url" content="https://TU-DOMINIO.com/dg-checker">
+  <meta property="og:locale" content="es_ES">
 
-*{
-box-sizing:border-box;
-}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DG Checker PRO — Compatibilidad IATA">
+  <meta name="twitter:description" content="Verifica incompatibilidades DG según normativa IATA. Herramienta profesional para agentes de carga.">
 
-body{
-font-family:system-ui;
-background:
-radial-gradient(circle at top left,#1f2937,#0d1117 40%);
-color:#e6edf3;
-padding:20px;
-max-width:1100px;
-margin:auto;
-min-height:100vh;
-transition:0.3s;
-}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DG Checker PRO",
+    "description": "Herramienta profesional para verificar la compatibilidad de mercancías peligrosas según normativa IATA en transporte aéreo.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "url": "https://TU-DOMINIO.com/dg-checker",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "keywords": "mercancías peligrosas, IATA, DG checker, dangerous goods, compatibilidad, transporte aéreo"
+  }
+  </script>
 
-body.light{
-background:#f3f4f6;
-color:#111827;
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 
-body.light input{
-background:white;
-color:black;
-}
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-body.light .usa-box{
-background:white;
-}
+    :root {
+      --bg:          #0d1117;
+      --bg2:         #161b22;
+      --bg3:         #21262d;
+      --border:      #30363d;
+      --accent:      #1f6feb;
+      --accent2:     #388bfd;
+      --text:        #e6edf3;
+      --text2:       #8b949e;
+      --ok-bg:       #0f2d18;
+      --ok-border:   #238636;
+      --ok-text:     #3fb950;
+      --no-bg:       #3d0f13;
+      --no-border:   #da3633;
+      --no-text:     #ff7b72;
+      --warn-bg:     #78350f;
+      --warn-border: #d29922;
+      --warn-text:   #ffcc66;
+      --radius:      14px;
+      --mono:        'JetBrains Mono', monospace;
+      --sans:        'Sora', sans-serif;
+    }
 
-h2{
-font-size:34px;
-margin-bottom:20px;
-}
+    html { scroll-behavior: smooth; }
 
-/* ====================================== */
-/* INPUTS */
-/* ====================================== */
+    body {
+      font-family: var(--sans);
+      background: radial-gradient(circle at top left, #1f2937, var(--bg) 40%);
+      color: var(--text);
+      padding: 24px 20px 60px;
+      max-width: 1100px;
+      margin: auto;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
 
-.input-group{
-position:relative;
-margin-bottom:20px;
-}
+    body.light {
+      --bg: #f3f4f6; --bg2: #ffffff; --bg3: #e5e7eb;
+      --border: #d1d5db; --text: #111827; --text2: #6b7280;
+      background: #f3f4f6;
+    }
 
-input{
-width:100%;
-padding:16px;
-border-radius:12px;
-border:2px solid #30363d;
-background:#161b22;
-color:white;
-font-size:16px;
-outline:none;
-transition:0.2s;
-}
+    /* HEADER */
+    header { margin-bottom: 28px; }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; }
+    h1 span { color: var(--accent2); }
+    .subtitle { color: var(--text2); font-size: 13px; margin-top: 6px; font-family: var(--mono); }
 
-input.valid{
-border-color:#238636;
-background:rgba(35,134,54,0.15);
-box-shadow:0 0 12px rgba(35,134,54,0.4);
-}
+    /* NOTA OPERACIONAL */
+    .side-note {
+      background: var(--no-bg); border: 1px solid var(--no-border);
+      padding: 16px 20px; border-radius: var(--radius); margin-bottom: 28px;
+    }
+    .side-note-header {
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .side-note h2 {
+      font-size: 14px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--no-text);
+    }
+    .side-note-toggle { font-size: 18px; color: var(--no-text); transition: transform 0.3s; }
+    .side-note-toggle.open { transform: rotate(180deg); }
+    .side-note-body { overflow: hidden; max-height: 0; transition: max-height 0.35s ease; }
+    .side-note-body.open { max-height: 300px; }
+    .side-note ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .side-note ul li {
+      background: rgba(218,54,51,0.15); border: 1px solid var(--no-border);
+      border-radius: 30px; padding: 4px 14px; font-size: 13px; font-family: var(--mono);
+    }
+    .alerta-partida {
+      background: #7f1d1d; color: #fecaca; padding: 10px 16px; border-radius: 10px;
+      font-weight: 700; text-align: center; margin-top: 12px; border: 2px solid #ef4444;
+      animation: pulse 1.5s infinite; font-size: 13px;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.015)} }
 
-input.invalid{
-border-color:#da3633;
-background:rgba(218,54,51,0.12);
-box-shadow:0 0 12px rgba(218,54,51,0.3);
-}
+    /* INPUTS */
+    .input-group { position: relative; margin-bottom: 14px; }
+    label { display: block; font-size: 11px; font-family: var(--mono); color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
 
-.suggestions{
-position:absolute;
-width:100%;
-background:#161b22;
-border:1px solid #30363d;
-border-radius:10px;
-margin-top:5px;
-z-index:999;
-overflow:hidden;
-display:none;
-max-height:250px;
-overflow-y:auto;
-}
+    input[type="text"] {
+      width: 100%; padding: 14px 16px; border-radius: 12px;
+      border: 2px solid var(--border); background: var(--bg2); color: var(--text);
+      font-size: 15px; font-family: var(--mono); outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(31,111,235,0.2); }
+    input.valid { border-color: var(--ok-border); background: rgba(35,134,54,0.08); box-shadow: 0 0 10px rgba(35,134,54,0.25); }
+    input.invalid { border-color: var(--no-border); background: rgba(218,54,51,0.06); box-shadow: 0 0 10px rgba(218,54,51,0.2); }
 
-.suggestion{
-padding:12px;
-cursor:pointer;
-transition:0.2s;
-border-bottom:1px solid #30363d;
-}
+    .suggestions {
+      position: absolute; width: 100%; background: var(--bg2);
+      border: 1px solid var(--border); border-radius: 10px; margin-top: 4px;
+      z-index: 999; display: none; max-height: 240px; overflow-y: auto;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    }
+    .suggestion { padding: 11px 14px; cursor: pointer; transition: background 0.15s; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .suggestion:last-child { border-bottom: none; }
+    .suggestion:hover { background: var(--bg3); }
+    .suggestion b { font-family: var(--mono); color: var(--accent2); }
+    .suggestion small { color: var(--text2); font-size: 11px; }
 
-.suggestion:hover{
-background:#21262d;
-}
+    /* FILTER */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .filter-btn {
+      padding: 5px 13px; border-radius: 30px; border: 1px solid var(--border);
+      background: var(--bg2); color: var(--text2); font-size: 12px; font-family: var(--mono);
+      cursor: pointer; transition: all 0.15s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
 
-/* ====================================== */
-/* BUTTONS */
-/* ====================================== */
+    /* BUTTONS */
+    .btn-group { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    button { padding: 13px 10px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; font-family: var(--sans); cursor: pointer; transition: background 0.2s, transform 0.1s; }
+    button:active { transform: scale(0.97); }
+    .btn-check { background: var(--accent); color: white; grid-column: 1 / -1; font-size: 16px; padding: 16px; }
+    .btn-check:hover { background: var(--accent2); }
+    .btn-secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--border); font-size: 13px; }
+    .btn-secondary:hover { background: var(--bg3); }
 
-button{
-width:100%;
-padding:15px;
-margin-top:12px;
-border:none;
-border-radius:12px;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
-transition:0.2s;
-}
+    /* RESULT */
+    .result { margin-bottom: 24px; padding: 22px; border-radius: var(--radius); display: none; line-height: 1.8; font-weight: 600; animation: fade 0.35s ease; }
+    @keyframes fade { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+    .ok   { background: var(--ok-bg);   border: 1px solid var(--ok-border);   color: var(--ok-text); }
+    .no   { background: var(--no-bg);   border: 1px solid var(--no-border);   color: var(--no-text); }
+    .warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn-text); }
+    .result hr { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin: 12px 0; }
+    .note { margin-top: 12px; font-size: 13px; font-weight: 400; background: rgba(0,0,0,0.2); padding: 10px 14px; border-radius: 8px; }
 
-.btn-check{
-background:#1f6feb;
-color:white;
-}
+    /* SHARE BTN */
+    .share-btn {
+      display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 30px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      color: inherit; font-size: 13px; font-family: var(--sans); cursor: pointer;
+      transition: background 0.2s;
+    }
+    .share-btn:hover { background: rgba(255,255,255,0.15); }
 
-.btn-check:hover{
-background:#388bfd;
-}
+    /* BADGES */
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 30px;
+      background: rgba(255,255,255,0.07); border: 1px solid var(--border);
+      margin: 3px 3px 3px 0; font-size: 13px; font-family: var(--mono);
+    }
 
-.btn-clear{
-background:#30363d;
-color:white;
-}
+    /* INFO BOXES */
+    .info-box { margin-top: 24px; background: var(--bg2); border: 1px solid var(--border); padding: 22px; border-radius: var(--radius); line-height: 1.7; }
+    .info-box h2 { color: var(--accent2); font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; font-family: var(--mono); }
+    .info-box p { font-size: 14px; color: var(--text2); margin-bottom: 10px; }
+    .info-box p b { color: var(--text); }
 
-.btn-clear:hover{
-background:#484f58;
-}
+    /* FAV CHIPS */
+    .fav-chip {
+      display: inline-block; padding: 5px 13px; border-radius: 30px; margin: 4px;
+      background: var(--bg3); border: 1px solid var(--border); font-size: 13px;
+      font-family: var(--mono); cursor: pointer; transition: all 0.15s; color: var(--text);
+    }
+    .fav-chip:hover { background: var(--accent); color: white; border-color: var(--accent); }
 
-/* ====================================== */
-/* RESULT */
-/* ====================================== */
+    /* CREW REST */
+    .crew-rest-alert {
+      background: rgba(210,153,34,0.1); border: 1px solid var(--warn-border);
+      color: var(--warn-text); padding: 12px 16px; border-radius: 10px;
+      font-size: 13px; margin-top: 12px;
+    }
 
-.result{
-margin-top:25px;
-padding:20px;
-border-radius:14px;
-display:none;
-line-height:1.7;
-font-weight:bold;
-backdrop-filter:blur(12px);
-animation:fade .35s ease;
-}
+    /* TOAST */
+    #toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(60px);
+      background: var(--bg3); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 20px; border-radius: 30px; font-size: 13px; font-family: var(--mono);
+      z-index: 9999; opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-@keyframes fade{
+    /* FOOTER */
+    footer { margin-top: 40px; text-align: center; }
+    #counter { font-size: 12px; color: var(--text2); font-family: var(--mono); margin-bottom: 6px; }
+    .footer-legal { font-size: 11px; color: var(--text2); opacity: 0.4; }
 
-from{
-opacity:0;
-transform:translateY(15px);
-}
-
-to{
-opacity:1;
-transform:translateY(0);
-}
-
-}
-
-.ok{
-background:#0f2d18;
-border:1px solid #238636;
-color:#3fb950;
-}
-
-.no{
-background:#3d0f13;
-border:1px solid #da3633;
-color:#ff7b72;
-}
-
-.warn{
-background:#78350f;
-border:1px solid #d29922;
-color:#ffcc66;
-}
-
-.note{
-margin-top:12px;
-font-size:14px;
-font-weight:normal;
-}
-
-/* ====================================== */
-/* BADGES */
-/* ====================================== */
-
-.badge{
-display:inline-block;
-padding:6px 12px;
-border-radius:30px;
-background:#21262d;
-margin:5px;
-font-size:14px;
-}
-
-/* ====================================== */
-/* SIDE NOTE */
-/* ====================================== */
-
-.side-note{
-position: relative;
-top: auto; left: auto; right: auto;
-margin: auto;
-width: auto;
-background:#3d0f13;
-border:1px solid #da3633;
-padding:16px;
-border-radius:12px;
-line-height:1.6;
-}
-
-.side-note h3{
-margin-top:0;
-}
-
-/* ====================================== */
-/* BOXES */
-/* ====================================== */
-
-.usa-box{
-margin-top:40px;
-background:#161b22;
-border:2px solid #1f6feb;
-padding:25px;
-border-radius:14px;
-line-height:1.7;
-}
-
-.usa-box h2{
-color:#58a6ff;
-}
-
-.footer{
-margin-top:30px;
-opacity:0.6;
-font-size:12px;
-text-align:center;
-}
-
-/* ====================================== */
-/* MOBILE */
-/* ====================================== */
-
-@media(max-width:1100px){
-
-.side-note{
-position:relative;
-width:100%;
-right:auto;
-top:auto;
-margin-bottom:20px;
-}
-
-}
-.alerta-partida{
-
-background:#7f1d1d;
-color:#fecaca;
-
-padding:14px;
-
-border-radius:12px;
-
-font-weight:bold;
-
-text-align:center;
-
-margin-top:15px;
-
-border:2px solid #ef4444;
-
-animation:pulse 1.5s infinite;
-
-}
-
-@keyframes pulse{
-
-0%{transform:scale(1);}
-50%{transform:scale(1.02);}
-100%{transform:scale(1);}
-
-}
-
-</style>
-
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .btn-group { grid-template-columns: 1fr 1fr; }
+      .btn-check { grid-column: 1 / -1; }
+      h1 { font-size: 24px; }
+    }
+  </style>
 </head>
-
 <body>
 
-<!-- ====================================== -->
-<!-- SIDE NOTE -->
-<!-- ====================================== -->
-
-<div class="side-note">
-
-<h3>⚠️ NOTA OPERACIONAL</h3>
-
-<p>
-Las mercancías PCT NO pueden mezclarse con:
-</p>
-
-<ul>
-<li>🍔 EAT</li>
-<li>⚰️ HUM</li>
-<li>🥩 PER</li>
-<li>❄️🐟PES</li>
-</ul>
-
-<div class="alerta-partida">
-🚨 REVISAR NÚMERO DE PARTIDA.
-</div>
-
-</div>
-
-<!-- ====================================== -->
-<!-- TITLE -->
-<!-- ====================================== -->
-
-<h2>✈️ DG Checker PRO</h2>
-
-<!-- ====================================== -->
-<!-- INPUTS -->
-<!-- ====================================== -->
-
-<div class="input-group">
-<input id="i1" placeholder="Buscar mercancía DG...">
-<div id="s1" class="suggestions"></div>
-</div>
-
-<div class="input-group">
-<input id="i2" placeholder="Buscar mercancía DG...">
-<div id="s2" class="suggestions"></div>
-</div>
-
-<!-- ====================================== -->
-<!-- BUTTONS -->
-<!-- ====================================== -->
-
-<button class="btn-check" onclick="check()">
-✅ COMPROBAR
-</button>
-
-<button class="btn-clear" onclick="clearAll()">
-🧹 LIMPIAR
-</button>
-
-<!--<button onclick="toggleTheme()" class="btn-clear">
-🌙 / ☀️ MODO
-</button>-->
-
-<button onclick="window.print()" class="btn-clear">
-🖨️ EXPORTAR PDF
-</button>
-
-<!-- ====================================== -->
-<!-- RESULT -->
-<!-- ====================================== -->
-
-<div id="res" class="result"></div>
-
-<!-- ====================================== -->
-<!-- COUNTER -->
-<!-- ====================================== -->
-
-<div id="counter" class="footer">
-Consultas realizadas: 0
-</div>
-
-<!-- ====================================== -->
-<!-- HISTORY -->
-<!-- ====================================== -->
-
-<div id="historyBox" class="usa-box">
-
-<h3>🕘 Últimas consultas</h3>
-
-<div id="history"></div>
-
-</div>
-
-<!-- ====================================== -->
-<!-- FAVORITES -->
-<!-- ====================================== -->
-
-<div class="usa-box">
-
-<h3>⭐ Favoritos DG</h3>
-
-<div id="favBox"></div>
-
-</div>
-
-<script>
-
-/* ====================================== */
-/* AUDIO */
-/* ====================================== */
-
-const audioOk = new Audio("https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg");
-const audioNo = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
-const audioWarn = new Audio("https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg");
-
-/* ====================================== */
-/* DATA */
-/* ====================================== */
-
-const dg = {
-
-RXB:{d:"💥 Explosivo 1.4B",c:"Clase 1"},
-RXC:{d:"💥 Explosivo 1.4C",c:"Clase 1"},
-RXD:{d:"💥 Explosivo 1.4D",c:"Clase 1"},
-RXE:{d:"💥 Explosivo 1.4E",c:"Clase 1"},
-RXG:{d:"💥 Explosivo 1.4G",c:"Clase 1"},
-RXS:{d:"💥 Explosivo 1.4S",c:"Clase 1"},
-
-RFG:{d:"🔥 Gas inflamable",c:"Clase 2.2"},
-RNG:{d:"🟢 Gas no inflamable",c:"Clase 2.1"},
-RPG:{d:"☠️ Gas tóxico",c:"Clase 2.3"},
-RCL:{d:"🧊 Líquido criogénico",c:"Clase 2"},
-
-RFL:{d:"🔥 Líquido inflamable",c:"Clase 3"},
-
-RFS:{d:"🔥 Sólido inflamable",c:"Clase 4.1"},
-RSC:{d:"🔥 Espontáneo",c:"Clase 4.2"},
-RFW:{d:"💧 Peligroso con agua",c:"Clase 4.3"},
-
-ROX:{d:"🧪 Oxidante",c:"Clase 5.1"},
-ROP:{d:"🧪 Peróxido orgánico",c:"Clase 5.2"},
-
-RPB:{d:"☠️ Tóxico",c:"Clase 6.1"},
-RIS:{d:"🦠 Infeccioso",c:"Clase 6.2"},
-
-RRY:{d:"☢️ Radiactivo",c:"Clase 7"},
-
-RCM:{d:"🧯 Corrosivo",c:"Clase 8"},
-
-ICE:{d:"🧊 Hielo seco",c:"Clase 9"},
-RBM:{d:"📦 Miscellaneous DG",c:"Clase 9"},
-RBI:{d:"🔋 Baterías de litio",c:"Clase 9"},
-
-FIL:{d:"🎞️ Película fotográfica",c:"Especial"},
-HUM:{d:"⚰️ Restos humanos",c:"Especial"},
-EAT:{d:"🍔 Alimentos",c:"Especial"},
-HEG:{d:"🥚 Huevos",c:"Especial"},
-AVI:{d:"🐾 Animales vivos",c:"Especial"},
-WET:{d:"💧 Mercancía húmeda",c:"Especial"},
-
-PCT:{d:"🌡️ Temperatura controlada",c:"Especial"},
-PER:{d:"🥩 Productos farmacéuticos",c:"Especial"},
-PES:{d:"❄️🐟 Pescado",c:"Especial"},
-
-A330LDMCR:{d:"✈️ Restricción A330 Lower Deck",c:"Operacional"}
-
-};
-
-/* ====================================== */
-/* NOTES */
-/* ====================================== */
-
-const notas = {
-
-1:"🚫 Segregación obligatoria.",
-2:"🌬️ Separación ventilación.",
-3:"📏 Distancias mínimas IATA.",
-4:"🍔 Prohibido con alimentos/animales.",
-5:"⚠️ Evitar proximidad.",
-6:"☢️ Mantener alejados.",
-7:"⛔ Nunca juntos.",
-8:"✈️ Restricción aeronave."
-
-};
-
-/* ====================================== */
-/* MATRIX */
-/* ====================================== */
-
-let inc = {
-
-RXB:{
-RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
-ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXC:1,RXD:1,RXE:1,RXG:1
-},
-
-RXC:{
-RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
-ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXD:1,RXE:1,RXG:1
-},
-
-RXD:{
-RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
-ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXC:1,RXE:1,RXG:1
-},
-
-RXE:{
-RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
-ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXC:1,RXD:1,RXG:1
-},
-
-RXG:{
-RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,
-ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXC:1,RXD:1,RXE:1
-},
-
-RXS:{
-HEG:6,
-AVI:6,
-},
-
-RFG:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-RBM:1,
-RBI:1,
-HEG:6,
-AVI:6,
-A330LDMCR:8
-},
-
-RNG:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-RBM:1,
-RBI:1,
-HEG:6,
-AVI:6,
-A330LDMCR:8
-},
-
-RPG:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-RBM:1,
-RBI:1,
-HEG:6,
-AVI:6,
-A330LDMCR:8
-},
-
-RCL:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-HEG:2,
-AVI:2,
-},
-
-RFL:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-ROX:1,
-HEG:6,
-AVI:6,
-RBM:1,
-RBI:1,
-},
-
-RFS:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-ROX:1,
-RBM:1,
-RBI:1,
-},
-
-RSC:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-ROX:1,
-HEG:6,
-AVI:6
-},
-
-RFW:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-RCM:1,
-HEG:6,
-AVI:6,
-WET:1,
-},
-
-ROX:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-RFL:1,
-RSC:1,
-ICE:1,
-HEG:6,
-AVI:6
-},
-
-ROP:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-HEG:4,
-AVI:4,
-},
-
-RPB:{
-EAT:4,
-HEG:4,
-AVI:4,
-A330LDMCR:8
-},
-
-RIS:{
-EAT:4,
-HEG:4,
-AVI:4,
-A330LDMCR:8
-},
-
-RRY:{
-FIL:3,
-HEG:2,
-AVI:2,
-A330LDMCR:8,
-},
-
-RCM:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-RFW:1,
-HEG:6,
-AVI:6,
-},
-
-ICE:{
-HEG:2,
-AVI:2
-},
-
-RBM:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-RPB:3,
-RNG:1,
-RFG:1,
-RPG:1,
-RFL:1,
-RFS:1,
-ROX:1,
-},
-
-RBI:{
-RXB:1,
-RXC:1,
-RXD:1,
-RXE:1,
-RXG:1,
-RPB:3,
-RNG:1,
-RFG:1,
-RPG:1,
-RFL:1,
-RFS:1,
-ROX:1,
-},
-
-FIL:{
-RRY:3,
-},
-
-HUM:{
-AVI:7,
-EAT:7,
-HEG:7
-},
-
-EAT:{
-RPB:4,
-RIS:4,
-HUM:7,
-AVI:6,
-},
-
-HEG:{
-RXB:6,RXC:6,RXD:6,RXE:6,RXG:6,RXS:6,
-RFG:6,RNG:2,RPG:2,RCL:2,RFL:6,
-RSC:6,RFW:6,ROX:6,ROP:6,RPB:4,RIS:4,
-RRY:3,ICE:2,RCM:6,HUM:7
-},
-
-AVI:{
-RXB:6,RXC:6,RXD:6,RXE:6,RXG:6,RXS:6,
-RFG:6,RNG:6,RPG:6,RCL:2,RFL:6,
-RSC:6,RFW:6,ROX:6,ROP:6,RPB:4,RIS:4,
-RRY:3,ICE:2,HUM:7,EAT:6,AVI:5,RCM:6
-},
-
-WET:{
-ROX:1,
-},
-
-PCT:{
-EAT:7,
-HUM:7,
-PEF:7,
-PES:7
-},
-
-PEF:{
-PCT:7
-},
-
-PES:{
-PCT:7
-},
-
-A330LDMCR:{
-RFG:8,
-RNG:8,
-RPG:8,
-RPB:8,
-RIS:8,
-RRY:8
-},
-
-};
-
-/* ====================================== */
-/* SAFE SYMMETRIC */
-/* ====================================== */
-
-function makeSymmetric(t){
-
-const r = JSON.parse(JSON.stringify(t));
-
-for(let a in t){
-
-for(let b in t[a]){
-
-if(!r[b]) r[b]={};
-
-if(
-r[b][a] !== undefined &&
-r[b][a] !== t[a][b]
-){
-
-r[b][a]=Math.max(r[b][a],t[a][b]);
-
-}else{
-
-r[b][a]=t[a][b];
-
-}
-
-}
-
-}
-
-return r;
-
-}
-
-inc = makeSymmetric(inc);
-
-/* ====================================== */
-/* FIND */
-/* ====================================== */
-
-function find(v){
-
-if(!v) return null;
-
-v=v.toLowerCase();
-
-for(let k in dg){
-
-if(k.toLowerCase()===v) return k;
-
-if(dg[k].d.toLowerCase().includes(v)) return k;
-
-}
-
-return null;
-
-}
-
-/* ====================================== */
-/* VALIDATION */
-/* ====================================== */
-
-function validateInput(input){
-
-let v=find(input.value);
-
-input.classList.remove("valid");
-input.classList.remove("invalid");
-
-if(input.value==="") return;
-
-if(v){
-input.classList.add("valid");
-}
-else{
-input.classList.add("invalid");
-}
-
-}
-
-/* ====================================== */
-/* SUGGESTIONS */
-/* ====================================== */
-
-function setupSuggestions(inputId,sugId){
-
-const input=document.getElementById(inputId);
-const sug=document.getElementById(sugId);
-
-input.addEventListener("input",()=>{
-
-validateInput(input);
-
-let val=input.value.toLowerCase();
-
-sug.innerHTML="";
-
-if(val.length<1){
-
-sug.style.display="none";
-return;
-
-}
-
-let found=0;
-
-for(let k in dg){
-
-let text=dg[k].d.toLowerCase();
-
-if(text.includes(val)||k.toLowerCase().includes(val)){
-
-found++;
-
-let div=document.createElement("div");
-
-div.className="suggestion";
-
-div.innerHTML=`
-<b>${k}</b> — ${dg[k].d}
-<br>
-<small>${dg[k].c}</small>
-`;
-
-div.onclick=()=>{
-
-input.value=k;
-validateInput(input);
-sug.style.display="none";
-
-};
-
-sug.appendChild(div);
-
-}
-
-}
-
-sug.style.display=found?"block":"none";
-
-});
-
-}
-
-/* ====================================== */
-/* HISTORY */
-/* ====================================== */
-
-let historyList=[];
-
-function addHistory(a,b,res){
-
-historyList.unshift({a,b,res});
-
-if(historyList.length>8){
-historyList.pop();
-}
-
-renderHistory();
-
-}
-
-function renderHistory(){
-
-let h=document.getElementById("history");
-
-h.innerHTML="";
-
-historyList.forEach(x=>{
-
-h.innerHTML+=`
-<div class="badge">
-${x.res} ${x.a} + ${x.b}
-</div>
-`;
-
-});
-
-}
-
-/* ====================================== */
-/* COUNTER */
-/* ====================================== */
-
-let checks=0;
-
-/* ====================================== */
-/* CHECK */
-/* ====================================== */
-
-function check(){
-
-let a=find(i1.value);
-let b=find(i2.value);
-
-let r=document.getElementById("res");
-
-if(!a||!b){
-
-audioWarn.play();
-
-r.style.display="block";
-r.className="result warn";
-r.innerHTML="⚠️ Entrada no válida";
-
-return;
-
-}
-
-checks++;
-
-document.getElementById("counter").innerHTML=
-`Consultas realizadas: ${checks}`;
-
-let n=inc[a]?.[b];
-
-if(n!==undefined){
-
-audioNo.play();
-
-addHistory(a,b,"❌");
-
-r.className="result no";
-
-r.innerHTML=`
-
-❌ INCOMPATIBLE
-
-<br><br>
-
-<span class="badge">${a}</span>
-<span class="badge">${dg[a].c}</span>
-
-<br>
-
-${dg[a].d}
-
-<hr>
-
-<span class="badge">${b}</span>
-<span class="badge">${dg[b].c}</span>
-
-<br>
-
-${dg[b].d}
-
-<div class="note">
-
-<b>NOTA ${n}</b><br>
-
-${notas[n]}
-
-</div>
-
-`;
-
-}
-else{
-
-audioOk.play();
-
-addHistory(a,b,"✅");
-
-r.className="result ok";
-
-r.innerHTML=`
-
-✅ COMPATIBLE
-
-<br><br>
-
-<span class="badge">${a}</span>
-<span class="badge">${dg[a].c}</span>
-
-<br>
-
-${dg[a].d}
-
-<hr>
-
-<span class="badge">${b}</span>
-<span class="badge">${dg[b].c}</span>
-
-<br>
-
-${dg[b].d}
-
-`;
-
-}
-
-r.style.display="block";
-
-}
-
-/* ====================================== */
-/* CLEAR */
-/* ====================================== */
-
-function clearAll(){
-
-i1.value="";
-i2.value="";
-
-i1.className="";
-i2.className="";
-
-document.getElementById("res").style.display="none";
-
-}
-
-/* ====================================== */
-/* THEME */
-/* ====================================== */
-
-function toggleTheme(){
-document.body.classList.toggle("light");
-}
-
-/* ====================================== */
-/* FAVORITES */
-/* ====================================== */
-
-const favorites=["RFL","ROX","RRY","RPB","RNG","HEG"];
-
-favorites.forEach(f=>{
-
-document.getElementById("favBox").innerHTML+=`
-<div class="badge">
-${f} — ${dg[f].d}
-</div>
-`;
-
-});
-
-/* ====================================== */
-/* INIT */
-/* ====================================== */
-
-setupSuggestions("i1","s1");
-setupSuggestions("i2","s2");
-
-/* ====================================== */
-/* ENTER */
-/* ====================================== */
-
-document.addEventListener("keydown",e=>{
-
-if(e.key==="Enter"){
-check();
-}
-
-});
-
-</script>
-
-<!-- ====================================== -->
-<!-- USA BOX -->
-<!-- ====================================== -->
-
-<div class="usa-box">
-
-<h2>
-TRANSPORTE DE MERCANCÍAS PELIGROSAS A EE. UU.
-</h2>
-
-<p><b>SAFETY — La seguridad empieza en ti</b></p>
-
-<p>
-De acuerdo a la Variación del Estado USG-13 sólo se pueden transportar hacia, desde o dentro de los Estados Unidos las siguientes cantidades de mercancías peligrosas en aviones de pasajeros:
-Excepto para las sustancias de la Clase 9, UN0012, UN0014, UN0055, UN3528, UN3529, mercancías peligrosas en cantidades limitadas o en cantidades exceptuadas y las baterías de avión transportadas como piezas de recambio, sólo se pueden transportar las siguientes cantidades en bodega delantera
-y trasera:
-25 kg por bodega más 75 kg adicionales de material de la División 2.2.
-Con el objeto de evitar incidencias, se debe prestar especial atención en la preparación de los vuelos destino EE. UU. informando en los premanifiestos de cómo se deben preparar físicamente las mercancías en caso de que deban ir en ULDs separados e informar en los télex de pesos de los ULDs que no pueden ir en la misma bodega en caso de que se transporten entre 25 y 50 kg en el mismo vuelo. ( Además, por normativa de Iberia, cuando vaya instalado el Crew rest no pueden ir en la misma bodega que el Crew rest mercancías de la división
-2.3 y las clases 6 y 7).
-</p>
-
-<p>
-⚠️ Con Crew Rest:
-NO transportar División 2.3
-ni Clases 6 y 7 en misma bodega.
-</p>
-
-</div>
-
+  <!-- NOTA OPERACIONAL COLAPSABLE -->
+  <aside class="side-note" role="note">
+    <div class="side-note-header" onclick="toggleNota()" aria-expanded="false" aria-controls="notaBody">
+      <h2>⚠️ Nota Operacional — PCT</h2>
+      <span class="side-note-toggle" id="notaToggle">▼</span>
+    </div>
+    <div class="side-note-body" id="notaBody">
+      <p style="font-size:13px;color:#fecaca;margin-top:12px">Las mercancías <strong>PCT</strong> NO pueden mezclarse con:</p>
+      <ul>
+        <li>🍔 EAT — Alimentos</li>
+        <li>⚰️ HUM — Restos humanos</li>
+        <li>🥩 PER — Farmacéuticos</li>
+        <li>❄️🐟 PES — Pescado</li>
+      </ul>
+      <div class="alerta-partida" role="alert">🚨 REVISAR NÚMERO DE PARTIDA</div>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header>
+    <h1>✈️ DG Checker <span>PRO</span></h1>
+    <p class="subtitle">Compatibilidad IATA · Mercancías Peligrosas · v2.0</p>
+  </header>
+
+  <main>
+
+    <!-- FILTROS POR CLASE -->
+    <div class="filter-bar" id="filterBar" role="group" aria-label="Filtrar sugerencias por clase">
+      <button class="filter-btn active" data-class="all" onclick="setFilter(this)">Todas</button>
+      <button class="filter-btn" data-class="Clase 1"  onclick="setFilter(this)">💥 Clase 1</button>
+      <button class="filter-btn" data-class="Clase 2"  onclick="setFilter(this)">🔵 Clase 2</button>
+      <button class="filter-btn" data-class="Clase 3"  onclick="setFilter(this)">🔥 Clase 3</button>
+      <button class="filter-btn" data-class="Clase 4"  onclick="setFilter(this)">🔶 Clase 4</button>
+      <button class="filter-btn" data-class="Clase 5"  onclick="setFilter(this)">🧪 Clase 5</button>
+      <button class="filter-btn" data-class="Clase 6"  onclick="setFilter(this)">☠️ Clase 6</button>
+      <button class="filter-btn" data-class="Clase 7"  onclick="setFilter(this)">☢️ Clase 7</button>
+      <button class="filter-btn" data-class="Clase 8"  onclick="setFilter(this)">🧯 Clase 8</button>
+      <button class="filter-btn" data-class="Clase 9"  onclick="setFilter(this)">📦 Clase 9</button>
+      <button class="filter-btn" data-class="Especial" onclick="setFilter(this)">🌟 Especial</button>
+    </div>
+
+    <!-- INPUT 1 -->
+    <div class="input-group">
+      <label for="i1">Mercancía 1</label>
+      <input id="i1" type="text" placeholder="Ej: RFL, RBI, Gas inflamable…" aria-label="Primera mercancía peligrosa" autocomplete="off" spellcheck="false">
+      <div id="s1" class="suggestions" role="listbox"></div>
+    </div>
+
+    <!-- INPUT 2 -->
+    <div class="input-group">
+      <label for="i2">Mercancía 2</label>
+      <input id="i2" type="text" placeholder="Ej: ROX, RRY, Oxidante…" aria-label="Segunda mercancía peligrosa" autocomplete="off" spellcheck="false">
+      <div id="s2" class="suggestions" role="listbox"></div>
+    </div>
+
+    <!-- INPUT 3 -->
+    <div class="input-group">
+      <label for="i3">Mercancía 3 <span style="color:var(--text2);font-weight:400">(opcional)</span></label>
+      <input id="i3" type="text" placeholder="Tercera mercancía (opcional)…" aria-label="Tercera mercancía peligrosa" autocomplete="off" spellcheck="false">
+      <div id="s3" class="suggestions" role="listbox"></div>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="btn-group">
+      <button class="btn-check" onclick="check()" aria-label="Comprobar compatibilidad">✅ COMPROBAR COMPATIBILIDAD</button>
+      <button class="btn-secondary" onclick="clearAll()">🧹 Limpiar</button>
+      <button class="btn-secondary" onclick="window.print()">🖨️ PDF</button>
+      <button class="btn-secondary" onclick="toggleTheme()">🌙 Tema</button>
+    </div>
+
+    <!-- RESULTADO -->
+    <div id="res" class="result" role="status" aria-live="polite"></div>
+
+    <!-- HISTORIAL -->
+    <section class="info-box" aria-label="Historial de consultas">
+      <h2>🕘 Últimas consultas</h2>
+      <div id="history"><span style="color:var(--text2);font-size:13px">Sin consultas aún</span></div>
+    </section>
+
+    <!-- FAVORITOS -->
+    <section class="info-box" aria-label="Mercancías frecuentes">
+      <h2>⭐ Mercancías frecuentes</h2>
+      <div id="favBox"></div>
+    </section>
+
+    <!-- EE.UU. -->
+    <section class="info-box" aria-label="Normativa EE.UU. USG-13">
+      <h2>🇺🇸 Transporte a EE. UU. — Variación USG-13</h2>
+      <p><b>SAFETY — La seguridad empieza en ti</b></p>
+      <p>Según la Variación USG-13, en aviones de pasajeros con destino, origen o escala en EE. UU., salvo excepciones (Clase 9, UN0012, UN0014, UN0055, UN3528, UN3529, cantidades limitadas/exceptuadas y baterías de repuesto), solo se permiten:</p>
+      <p><b>25 kg por bodega</b> + 75 kg adicionales de material División 2.2.</p>
+      <p>Informar en premanifiestos cómo deben prepararse las mercancías e indicar en télex de pesos los ULDs que no pueden ir en la misma bodega cuando se transporten entre 25 y 50 kg en el mismo vuelo.</p>
+      <div class="crew-rest-alert" role="note">⚠️ <b>Con Crew Rest instalado:</b> NO transportar División 2.3 ni Clases 6 y 7 en la misma bodega (normativa Iberia).</div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div id="counter" aria-live="polite">Consultas realizadas: 0</div>
+    <p class="footer-legal">DG Checker PRO · Uso interno · Verificar siempre con normativa IATA vigente</p>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" role="alert" aria-live="assertive"></div>
+
+  <script>
+    /* ── DATA ── */
+    const dg = {
+      RXB:{d:"💥 Explosivo 1.4B",c:"Clase 1"},RXC:{d:"💥 Explosivo 1.4C",c:"Clase 1"},
+      RXD:{d:"💥 Explosivo 1.4D",c:"Clase 1"},RXE:{d:"💥 Explosivo 1.4E",c:"Clase 1"},
+      RXG:{d:"💥 Explosivo 1.4G",c:"Clase 1"},RXS:{d:"💥 Explosivo 1.4S",c:"Clase 1"},
+      RFG:{d:"🔥 Gas inflamable",c:"Clase 2.2"},RNG:{d:"🟢 Gas no inflamable",c:"Clase 2.1"},
+      RPG:{d:"☠️ Gas tóxico",c:"Clase 2.3"},RCL:{d:"🧊 Líquido criogénico",c:"Clase 2"},
+      RFL:{d:"🔥 Líquido inflamable",c:"Clase 3"},
+      RFS:{d:"🔥 Sólido inflamable",c:"Clase 4.1"},RSC:{d:"🔥 Espontáneo",c:"Clase 4.2"},
+      RFW:{d:"💧 Peligroso con agua",c:"Clase 4.3"},
+      ROX:{d:"🧪 Oxidante",c:"Clase 5.1"},ROP:{d:"🧪 Peróxido orgánico",c:"Clase 5.2"},
+      RPB:{d:"☠️ Tóxico",c:"Clase 6.1"},RIS:{d:"🦠 Infeccioso",c:"Clase 6.2"},
+      RRY:{d:"☢️ Radiactivo",c:"Clase 7"},
+      RCM:{d:"🧯 Corrosivo",c:"Clase 8"},
+      ICE:{d:"🧊 Hielo seco",c:"Clase 9"},RBM:{d:"📦 Miscellaneous DG",c:"Clase 9"},
+      RBI:{d:"🔋 Baterías de litio",c:"Clase 9"},
+      FIL:{d:"🎞️ Película fotográfica",c:"Especial"},HUM:{d:"⚰️ Restos humanos",c:"Especial"},
+      EAT:{d:"🍔 Alimentos",c:"Especial"},HEG:{d:"🥚 Huevos",c:"Especial"},
+      AVI:{d:"🐾 Animales vivos",c:"Especial"},WET:{d:"💧 Mercancía húmeda",c:"Especial"},
+      PCT:{d:"🌡️ Temperatura controlada",c:"Especial"},PER:{d:"🥩 Farmacéuticos",c:"Especial"},
+      PES:{d:"❄️🐟 Pescado",c:"Especial"},
+      A330LDMCR:{d:"✈️ Restricción A330 Lower Deck",c:"Operacional"}
+    };
+
+    const notas = {
+      1:"🚫 Segregación obligatoria.",2:"🌬️ Separación ventilación.",
+      3:"📏 Distancias mínimas IATA.",4:"🍔 Prohibido con alimentos/animales.",
+      5:"⚠️ Evitar proximidad.",6:"☢️ Mantener alejados.",
+      7:"⛔ Nunca juntos.",8:"✈️ Restricción aeronave."
+    };
+
+    let inc = {
+      RXB:{RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXC:1,RXD:1,RXE:1,RXG:1},
+      RXC:{RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXD:1,RXE:1,RXG:1},
+      RXD:{RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXC:1,RXE:1,RXG:1},
+      RXE:{RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXC:1,RXD:1,RXG:1},
+      RXG:{RFG:1,RNG:1,RPG:1,RCL:1,RFL:1,RFS:1,RSC:1,RFW:1,ROX:1,ROP:1,RCM:1,RBM:1,HEG:6,AVI:6,RBI:1,RXB:1,RXC:1,RXD:1,RXE:1},
+      RXS:{HEG:6,AVI:6},
+      RFG:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,RBM:1,RBI:1,HEG:6,AVI:6,A330LDMCR:8},
+      RNG:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,RBM:1,RBI:1,HEG:6,AVI:6,A330LDMCR:8},
+      RPG:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,RBM:1,RBI:1,HEG:6,AVI:6,A330LDMCR:8},
+      RCL:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,HEG:2,AVI:2},
+      RFL:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,ROX:1,HEG:6,AVI:6,RBM:1,RBI:1},
+      RFS:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,ROX:1,RBM:1,RBI:1},
+      RSC:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,ROX:1,HEG:6,AVI:6},
+      RFW:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,RCM:1,HEG:6,AVI:6,WET:1},
+      ROX:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,RFL:1,RSC:1,ICE:1,HEG:6,AVI:6},
+      ROP:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,HEG:4,AVI:4},
+      RPB:{EAT:4,HEG:4,AVI:4,A330LDMCR:8},RIS:{EAT:4,HEG:4,AVI:4,A330LDMCR:8},
+      RRY:{FIL:3,HEG:2,AVI:2,A330LDMCR:8},
+      RCM:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,RFW:1,HEG:6,AVI:6},
+      ICE:{HEG:2,AVI:2},
+      RBM:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,RPB:3,RNG:1,RFG:1,RPG:1,RFL:1,RFS:1,ROX:1},
+      RBI:{RXB:1,RXC:1,RXD:1,RXE:1,RXG:1,RPB:3,RNG:1,RFG:1,RPG:1,RFL:1,RFS:1,ROX:1},
+      FIL:{RRY:3},HUM:{AVI:7,EAT:7,HEG:7},EAT:{RPB:4,RIS:4,HUM:7,AVI:6},
+      HEG:{RXB:6,RXC:6,RXD:6,RXE:6,RXG:6,RXS:6,RFG:6,RNG:2,RPG:2,RCL:2,RFL:6,RSC:6,RFW:6,ROX:6,ROP:6,RPB:4,RIS:4,RRY:3,ICE:2,RCM:6,HUM:7},
+      AVI:{RXB:6,RXC:6,RXD:6,RXE:6,RXG:6,RXS:6,RFG:6,RNG:6,RPG:6,RCL:2,RFL:6,RSC:6,RFW:6,ROX:6,ROP:6,RPB:4,RIS:4,RRY:3,ICE:2,HUM:7,EAT:6,AVI:5,RCM:6},
+      WET:{ROX:1},PCT:{EAT:7,HUM:7,PES:7},PES:{PCT:7},
+      A330LDMCR:{RFG:8,RNG:8,RPG:8,RPB:8,RIS:8,RRY:8}
+    };
+
+    function makeSymmetric(t) {
+      const r = JSON.parse(JSON.stringify(t));
+      for (let a in t) for (let b in t[a]) {
+        if (!r[b]) r[b] = {};
+        r[b][a] = (r[b][a] !== undefined && r[b][a] !== t[a][b]) ? Math.max(r[b][a], t[a][b]) : t[a][b];
+      }
+      return r;
+    }
+    inc = makeSymmetric(inc);
+
+    /* ── AUDIO (lazy) ── */
+    let _audioOk, _audioNo, _audioWarn;
+    function getAudio(type) {
+      const urls = {
+        ok:   "https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg",
+        no:   "https://actions.google.com/sounds/v1/alarms/beep_short.ogg",
+        warn: "https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"
+      };
+      if (type === 'ok')   { if (!_audioOk)   _audioOk   = new Audio(urls.ok);   return _audioOk; }
+      if (type === 'no')   { if (!_audioNo)    _audioNo   = new Audio(urls.no);   return _audioNo; }
+      if (type === 'warn') { if (!_audioWarn)  _audioWarn = new Audio(urls.warn); return _audioWarn; }
+    }
+    function playAudio(type) { getAudio(type).play().catch(()=>{}); }
+
+    /* ── FILTER ── */
+    let activeFilter = 'all';
+    function setFilter(btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.dataset.class;
+    }
+
+    /* ── FIND ── */
+    function find(v) {
+      if (!v) return null;
+      v = v.toLowerCase().trim();
+      for (let k in dg) {
+        if (k.toLowerCase() === v) return k;
+        if (dg[k].d.toLowerCase().includes(v)) return k;
+      }
+      return null;
+    }
+
+    function validateInput(input) {
+      input.classList.remove("valid", "invalid");
+      if (!input.value.trim()) return;
+      input.classList.add(find(input.value) ? "valid" : "invalid");
+    }
+
+    /* ── SUGGESTIONS ── */
+    function setupSuggestions(inputId, sugId) {
+      const input = document.getElementById(inputId);
+      const sug   = document.getElementById(sugId);
+
+      input.addEventListener("input", () => {
+        validateInput(input);
+        const val = input.value.toLowerCase().trim();
+        sug.innerHTML = "";
+        if (val.length < 1) { sug.style.display = "none"; return; }
+        let found = 0;
+        for (let k in dg) {
+          const matchClass = activeFilter === 'all' || dg[k].c.startsWith(activeFilter);
+          if (!matchClass) continue;
+          if (dg[k].d.toLowerCase().includes(val) || k.toLowerCase().includes(val)) {
+            found++;
+            const div = document.createElement("div");
+            div.className = "suggestion";
+            div.setAttribute("role", "option");
+            div.innerHTML = `<b>${k}</b> — ${dg[k].d}<br><small>${dg[k].c}</small>`;
+            div.onclick = () => { input.value = k; validateInput(input); sug.style.display = "none"; };
+            sug.appendChild(div);
+          }
+        }
+        sug.style.display = found ? "block" : "none";
+      });
+
+      document.addEventListener("click", e => {
+        if (!input.contains(e.target) && !sug.contains(e.target)) sug.style.display = "none";
+      });
+    }
+
+    /* ── TOAST ── */
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    /* ── SHARE ── */
+    function share(a, b, c) {
+      const params = new URLSearchParams({ a });
+      if (b) params.set('b', b);
+      if (c) params.set('c', c);
+      const url = location.href.split('?')[0] + '?' + params.toString();
+      navigator.clipboard.writeText(url).then(() => showToast("✅ Enlace copiado al portapapeles")).catch(() => showToast("⚠️ No se pudo copiar"));
+    }
+
+    /* ── HISTORY (localStorage) ── */
+    let historyList = [];
+    try { historyList = JSON.parse(localStorage.getItem('dgHistory') || '[]'); } catch(e) {}
+
+    function addHistory(a, b, c, res) {
+      historyList.unshift({ a, b, c, res, ts: Date.now() });
+      if (historyList.length > 10) historyList.pop();
+      try { localStorage.setItem('dgHistory', JSON.stringify(historyList)); } catch(e) {}
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const h = document.getElementById("history");
+      if (!historyList.length) { h.innerHTML = `<span style="color:var(--text2);font-size:13px">Sin consultas aún</span>`; return; }
+      h.innerHTML = historyList.map(x =>
+        `<span class="badge" style="cursor:pointer" onclick="loadHistory('${x.a}','${x.b||''}','${x.c||''}')" title="Cargar esta consulta">${x.res} ${x.a}${x.b?' + '+x.b:''}${x.c?' + '+x.c:''}</span>`
+      ).join('');
+    }
+
+    function loadHistory(a, b, c) {
+      const i1 = document.getElementById("i1"), i2 = document.getElementById("i2"), i3 = document.getElementById("i3");
+      i1.value = a; i2.value = b; i3.value = c;
+      [i1,i2,i3].forEach(validateInput);
+      check();
+    }
+
+    /* ── COUNTER (localStorage) ── */
+    let checks = parseInt(localStorage.getItem('dgChecks') || '0');
+    document.getElementById("counter").textContent = `Consultas realizadas: ${checks}`;
+
+    /* ── CHECK ── */
+    function check() {
+      const i1 = document.getElementById("i1"), i2 = document.getElementById("i2"), i3 = document.getElementById("i3");
+      const a = find(i1.value), b = find(i2.value), c = find(i3.value) || null;
+      const r = document.getElementById("res");
+
+      if (!a || !b) {
+        playAudio('warn');
+        r.style.display = "block"; r.className = "result warn";
+        r.innerHTML = "⚠️ Introduce al menos dos mercancías válidas del listado IATA.";
+        return;
+      }
+
+      checks++;
+      try { localStorage.setItem('dgChecks', checks); } catch(e) {}
+      document.getElementById("counter").textContent = `Consultas realizadas: ${checks}`;
+
+      // Vibración mobile
+      if (navigator.vibrate) navigator.vibrate(30);
+
+      // Pares a comprobar
+      const pairs = [[a, b]];
+      if (c) { pairs.push([a, c]); pairs.push([b, c]); }
+
+      const incompatibles = [];
+      for (const [x, y] of pairs) {
+        const n = inc[x]?.[y];
+        if (n !== undefined) incompatibles.push({ x, y, n });
+      }
+
+      if (incompatibles.length > 0) {
+        playAudio('no');
+        addHistory(a, b, c, "❌");
+
+        let html = `❌ INCOMPATIBLE${incompatibles.length > 1 ? 'S' : ''}<br><br>`;
+        for (const { x, y, n } of incompatibles) {
+          html += `
+            <span class="badge">${x}</span><span class="badge">${dg[x].c}</span> ${dg[x].d}
+            <hr>
+            <span class="badge">${y}</span><span class="badge">${dg[y].c}</span> ${dg[y].d}
+            <div class="note"><b>NOTA ${n}</b> — ${notas[n]}</div>
+          `;
+        }
+        html += `<br><button class="share-btn" onclick="share('${a}','${b}','${c||''}')">🔗 Compartir consulta</button>`;
+        r.className = "result no";
+        r.innerHTML = html;
+
+      } else {
+        playAudio('ok');
+        addHistory(a, b, c, "✅");
+
+        const items = [a, b, ...(c ? [c] : [])];
+        let html = `✅ COMPATIBLE${c ? 'S (3 mercancías)' : ''}<br><br>`;
+        html += items.map(k => `<span class="badge">${k}</span><span class="badge">${dg[k].c}</span> ${dg[k].d}`).join('<hr>');
+        html += `<br><br><button class="share-btn" onclick="share('${a}','${b}','${c||''}')">🔗 Compartir consulta</button>`;
+        r.className = "result ok";
+        r.innerHTML = html;
+      }
+
+      r.style.display = "block";
+      r.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    /* ── CLEAR ── */
+    function clearAll() {
+      ["i1","i2","i3"].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = ""; el.className = "";
+      });
+      document.getElementById("res").style.display = "none";
+    }
+
+    /* ── THEME ── */
+    function toggleTheme() { document.body.classList.toggle("light"); }
+
+    /* ── NOTA COLAPSABLE ── */
+    function toggleNota() {
+      const body = document.getElementById("notaBody"), toggle = document.getElementById("notaToggle");
+      body.classList.toggle("open"); toggle.classList.toggle("open");
+    }
+
+    /* ── FAVORITES ── */
+    const favorites = ["RFL","ROX","RRY","RPB","RNG","HEG","RBI","RIS","RXB","ICE"];
+    const favBox = document.getElementById("favBox");
+    favorites.forEach(f => {
+      const btn = document.createElement("button");
+      btn.className = "fav-chip";
+      btn.textContent = `${f} — ${dg[f]?.d ?? f}`;
+      btn.title = `Añadir ${f} al buscador`;
+      btn.onclick = () => {
+        const i1 = document.getElementById("i1"), i2 = document.getElementById("i2"), i3 = document.getElementById("i3");
+        if (!i1.value)      { i1.value = f; validateInput(i1); }
+        else if (!i2.value) { i2.value = f; validateInput(i2); }
+        else if (!i3.value) { i3.value = f; validateInput(i3); }
+        else showToast("Ya hay 3 mercancías. Limpia primero.");
+      };
+      favBox.appendChild(btn);
+    });
+
+    /* ── URL PARAMS (compartir) ── */
+    const params = new URLSearchParams(location.search);
+    if (params.get('a')) {
+      document.getElementById("i1").value = params.get('a');
+      document.getElementById("i2").value = params.get('b') || '';
+      document.getElementById("i3").value = params.get('c') || '';
+      ["i1","i2","i3"].forEach(id => validateInput(document.getElementById(id)));
+      setTimeout(check, 400);
+    }
+
+    /* ── INIT ── */
+    setupSuggestions("i1","s1");
+    setupSuggestions("i2","s2");
+    setupSuggestions("i3","s3");
+    renderHistory();
+
+    document.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  </script>
 </body>
+</html>
 </html>
